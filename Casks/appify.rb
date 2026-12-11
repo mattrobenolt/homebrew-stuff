@@ -19,5 +19,9 @@ cask "appify" do
 
   binary "appify"
 
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/appify"]
+  end
+
   zap :not_required
 end
